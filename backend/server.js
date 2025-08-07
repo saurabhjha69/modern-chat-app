@@ -2,6 +2,7 @@ import {createServer} from "http"
 import WebSocket,{ WebSocketServer } from "ws"
 import { randomUUID } from "crypto"
 import { Interface } from "readline"
+import fs from "fs"
 
 let PORT = 5400
 let httpServer = createServer()
@@ -25,10 +26,30 @@ wss.on('connection',(socket,req)=> {
     console.log(`${socketData.id} got connected!`)
 
     socket.on('message',(message) => {
-        console.log(`${socketData.id} Sent:\n`,message)
+
+        let incomingBuffer = Buffer.from(message)
+        let msgLength = incomingBuffer.readUInt32BE(0)
+        let msgBuffer = incomingBuffer.subarray(4,4+msgLength)
+        let msgString = msgBuffer.toString()
+        let msgObject = JSON.parse(msgString)
+
+        if(msgObject.file) {
+
+            let fileBuffer = incomingBuffer.subarray(4+msgLength,incomingBuffer.length)
+            let fileType = msgObject.file.type.split('/')[0]
+            let fileExtension = msgObject.file.type.split('/')[1]
+            fs.writeFile(`files/${fileType}s/${socketData.id}.${fileExtension}`,fileBuffer,err => {
+                if (err) throw err
+                console.error(err)
+            })
+        }
+
+
+
+        console.log(`${socketData.id} Sent:\n`,msgObject)
         wss.clients.forEach(client => {
             if(client !== socket && client.readyState === WebSocket.OPEN) {
-                client.send(message)
+                client.send(incomingBuffer)
             }
         })
     })

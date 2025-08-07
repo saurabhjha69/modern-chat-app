@@ -14,11 +14,13 @@
 
           </div>
           <div class="msg-input">
-            <textarea name="chat-message" id="chat-message" rows="2"></textarea>
-            <button type="button" class="chat-message-send-btn">Send</button>
+            <textarea name="chat-message" class="chat-message" id="chat-message" rows="2"></textarea>
+            <input type="file" name="file" id="file">
+            <button type="button" class="chat-message-send-btn" onclick="sendMessage(event)">Send</button>
           </div>
         </div>
       </div>
-      <script src="../js/script.js"></script>
+      <!-- <script src="../js/script.js"></script> -->
+      <script src="../js/socket.js"></script>
   </body>
 </html>

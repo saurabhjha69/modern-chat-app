@@ -15,11 +15,13 @@ body {
     max-width: 60vw;
   }
   .msg-box {
-    height: 400px;
+    height: 390px;
     max-width: 60vw;
     overflow-y: scroll;
     padding: 2rem;
     display: grid;
+    place-items:start;
+    grid-auto-rows: max-content;
     gap: 1rem;
     
   }
@@ -55,6 +57,7 @@ body {
     border-radius: 0.4rem;
     max-width: 75%;
     word-wrap: break-word;
+    align-self: start;
     
   }
   .message.receiver {
